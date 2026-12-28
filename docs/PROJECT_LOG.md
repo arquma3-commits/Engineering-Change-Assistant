@@ -102,7 +102,71 @@ Build fake parts, a multi-level BOM, about 300 change requests (with duplicates,
 - Results on this data show that the method works, not how accurate it would be on real data.
 
 ### Open items
-- [ ] Your review of the test-request matches and the scope of a match
+- [x] Test-request matches reviewed by Arqum (2026-12-28); scope stays "same issue, any part of the same category"
 - [x] Set git name and email (repo-local), first commit made
-- [ ] At the start of Stage 2: check whether FAISS installs on Python 3.14, otherwise use 3.12
+- [x] FAISS installs on Python 3.14 (checked at the start of Stage 2)
 - [ ] Write a short README early, for the master's application due 2027-02-01
+
+---
+
+## Stage 2: Search (2026-12-28)
+
+### Plan (approved)
+Clean the text, build keyword search (BM25) as a baseline, then embedding search (local model + FAISS). Give both the same interface. The full hit-rate evaluation waits for Stage 5.
+
+### What was built
+| File | Contents |
+|---|---|
+| `src/eca/text.py` | `clean()`: removes part numbers and extra spaces, used for embeddings. `tokenize()`: lowercase words without punctuation or stopwords, used for BM25 |
+| `src/eca/search.py` | `KeywordSearch` (BM25) and `EmbeddingSearch` (MiniLM + FAISS), both with `search(query, k)` returning `(cr_id, score)` pairs |
+| `scripts/search.py` | Shows the top results from both methods side by side |
+| `tests/test_search.py` | 10 tests for cleaning, both search methods and real-data properties |
+| `pyproject.toml` | Makes `src/eca` an installable package (`pip install -e .`) |
+
+New libraries: `rank-bm25`, `faiss-cpu` 1.16, `sentence-transformers` 6.3 (brings `torch` 2.16 CPU). They all work on Python 3.14. The model (`all-MiniLM-L6-v2`, about 90 MB) downloads once from Hugging Face on first use.
+
+### How to run
+```
+.venv\Scripts\pip install -r requirements.txt      # only once
+.venv\Scripts\python scripts\search.py "rust on pump casing"
+.venv\Scripts\python -m pytest -q
+```
+
+### Test results (measured)
+21 passed, 0 failed (11 data + 10 search), in about 12 seconds.
+
+### Spot check (3 made-up queries, deliberately not from the test set)
+| Query | Keyword search (BM25) | Embedding search |
+|---|---|---|
+| "gasket leaking at pipe joint" | 5/5 flange-leak requests | 4/5 flange-leak requests, plus the vague "Gasket issue" at rank 2 |
+| "rust on pump casing" | 0/5: all *Pump Shaft* requests (tolerance, wear), matched on the part-name word "pump" | 4/5 corrosion requests, on housings |
+| "processor obsolete, need new chip" | 0/5: bearing-discontinued requests, matched on "obsolete" and "need" | 4/5 microcontroller end-of-life requests |
+
+These are only 3 examples, not a measurement. Stage 5 measures the top-5 hit rate on all 30 test requests.
+
+### What to check
+1. Run `scripts/search.py` with your own wording, the way a PLM user would type a request. See where each method wins and where it fails.
+2. Look for cases where a vague request ("Gasket issue") ranks high. Should vague requests be shown with a warning, ranked lower, or left as they are? This is a decision for Stage 4.
+
+### Design choices to defend in interviews
+- **Why a keyword baseline first:** without a simple baseline, there's no way to tell whether embeddings add anything. BM25 is the standard keyword ranking method (Elasticsearch's default). It's strong when the same words are used, and it's fast and easy to explain.
+- **How BM25 scores:** shared words count more when they're rare in the collection (IDF). Repeating a word gives diminishing returns, and long documents are adjusted for. Its weakness is shown above: no shared word, no match ("rust" vs. "corrosion"), and shared but unimportant words such as part-name words cause false matches.
+- **What an embedding is:** a model maps each text to a vector of 384 numbers, so that texts with similar meaning end up close together. The similarity measure is cosine similarity, the angle between vectors. Vectors are normalised, so a plain inner product equals cosine similarity.
+- **Why a local model:** reproducible, free, offline, and no company data leaves the machine, which matters for PLM data. The trade-off is lower quality than large API embedding models, which would be an easy upgrade behind the same interface.
+- **Why the exact FAISS index (`IndexFlatIP`):** with 300 requests, exact search takes well under a millisecond. Approximate indexes (IVF, HNSW) trade some accuracy for speed and only pay off at roughly millions of vectors. The right index depends on the data size.
+- **Different cleaning for each method:** BM25 needs bare words, so it gets lowercasing, stopword removal and no punctuation. Embedding models read whole sentences, where small words carry meaning ("not leaking"), so they only get part numbers removed.
+- **Why part numbers are removed:** a similar issue on *another* part of the same kind is a useful match. Part numbers would push results towards one exact part. Stage 3 uses the part number separately, for BOM impact tracing.
+- **Only title and description are searched:** that's what's known when a request is raised. Outcomes are shown with results and used in Stage 4, but searching them would compare a new request with information it can never have.
+- **Same interface for both methods:** Stage 4 can switch between them, and Stage 5 evaluates both with the same code.
+- **No tuning on the test set:** the spot checks use made-up queries. Tuning on the 30 test requests would make Stage 5 results look better than they are (another form of data leakage).
+
+### Limitations
+- MiniLM is a small, general-purpose English model. It doesn't know PLM terms such as "8D", "PPAP" or "find number" well.
+- Vague requests can rank high, because short texts sit close to many queries.
+- Embedding search always returns k results, even if none are really similar. There's no "no good match" threshold yet.
+- Scores aren't comparable between the two methods (BM25 is unbounded, cosine runs from −1 to 1).
+
+### Open items
+- [ ] Decide how to handle vague requests in results (Stage 4)
+- [ ] Consider a minimum similarity score below which the screen says "no similar change found" (Stage 4 or 5)
+- [ ] Later option: combine both methods ("hybrid search") if Stage 5 shows each wins on different queries

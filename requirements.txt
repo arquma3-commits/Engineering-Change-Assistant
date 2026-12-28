@@ -1,2 +1,7 @@
 pandas
 pytest
+rank-bm25
+faiss-cpu
+sentence-transformers
+# This project's own package (src/eca), installed in editable mode
+-e .
