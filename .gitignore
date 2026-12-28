@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Build artifacts (search indexes are rebuilt from data)
+*.faiss
+*.index
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

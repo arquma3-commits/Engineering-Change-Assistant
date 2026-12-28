@@ -1,0 +1,390 @@
+part_id,name,type,category,material,supplier,lifecycle_state
+PRT-1001,Ball Bearing 6204 BG-001,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1002,Ball Bearing 6305 BG-002,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1003,Ball Bearing 6204 BG-003,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1004,Ball Bearing 6204 BG-004,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1005,Roller Bearing NU206 BG-005,component,bearing,100Cr6,Juniper Industrial,Released
+PRT-1006,Ball Bearing 6305 BG-006,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1007,Ball Bearing 6305 BG-007,component,bearing,100Cr6,Juniper Industrial,Released
+PRT-1008,Mechanical Seal 30mm SL-001,component,seal,FKM,Elm Sealing,Released
+PRT-1009,O-Ring 40x3 SL-002,component,seal,EPDM,Elm Sealing,Released
+PRT-1010,Mechanical Seal 30mm SL-003,component,seal,FKM,Elm Sealing,Released
+PRT-1011,Lip Seal 35x52x7 SL-004,component,seal,EPDM,Elm Sealing,Released
+PRT-1012,O-Ring 25x2 SL-005,component,seal,NBR,Elm Sealing,In Work
+PRT-1013,O-Ring 40x3 SL-006,component,seal,FKM,Elm Sealing,Released
+PRT-1014,Lip Seal 35x52x7 SL-007,component,seal,FKM,Elm Sealing,Released
+PRT-1015,Cover Gasket GK-001,component,gasket,PTFE,Elm Sealing,Released
+PRT-1016,Flange Gasket DN80 GK-002,component,gasket,Aramid fibre,Elm Sealing,Released
+PRT-1017,Housing Gasket GK-003,component,gasket,PTFE,Elm Sealing,Released
+PRT-1018,Flange Gasket DN80 GK-004,component,gasket,Aramid fibre,Elm Sealing,Released
+PRT-1019,Flange Gasket DN50 GK-005,component,gasket,Graphite,Juniper Industrial,Released
+PRT-1020,Flange Gasket DN80 GK-006,component,gasket,PTFE,Juniper Industrial,In Work
+PRT-1021,Cover Gasket GK-007,component,gasket,Graphite,Elm Sealing,Released
+PRT-1022,Hex Nut M8 FS-001,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1023,Socket Screw M6x20 FS-002,component,fastener,Steel 10.9,Fir Fasteners,In Work
+PRT-1024,Hex Nut M8 FS-003,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1025,Hex Bolt M8x25 FS-004,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1026,Hex Bolt M10x40 FS-005,component,fastener,Steel 10.9,Fir Fasteners,Released
+PRT-1027,Hex Nut M8 FS-006,component,fastener,Steel 10.9,Fir Fasteners,Released
+PRT-1028,Hex Bolt M8x25 FS-007,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1029,Torsion Spring SP-001,component,spring,Stainless 1.4310,Fir Fasteners,Released
+PRT-1030,Disc Spring SP-002,component,spring,Spring steel EN 10270,Fir Fasteners,Obsolete
+PRT-1031,Torsion Spring SP-003,component,spring,Spring steel EN 10270,Juniper Industrial,Released
+PRT-1032,Compression Spring SP-004,component,spring,Stainless 1.4310,Juniper Industrial,Released
+PRT-1033,Tension Spring SP-005,component,spring,Spring steel EN 10270,Fir Fasteners,Released
+PRT-1034,Compression Spring SP-006,component,spring,Stainless 1.4310,Fir Fasteners,Released
+PRT-1035,Torsion Spring SP-007,component,spring,Stainless 1.4310,Juniper Industrial,Released
+PRT-1036,Pressure Sensor SN-001,component,sensor,Purchased part (mixed),Juniper Industrial,Released
+PRT-1037,Vibration Sensor SN-002,component,sensor,Purchased part (mixed),Juniper Industrial,Released
+PRT-1038,Vibration Sensor SN-003,component,sensor,Purchased part (mixed),Juniper Industrial,Released
+PRT-1039,Vibration Sensor SN-004,component,sensor,Purchased part (mixed),Juniper Industrial,Released
+PRT-1040,Vibration Sensor SN-005,component,sensor,Purchased part (mixed),Juniper Industrial,Released
+PRT-1041,Vibration Sensor SN-006,component,sensor,Purchased part (mixed),Hazel Electronics,Released
+PRT-1042,Temperature Sensor SN-007,component,sensor,Purchased part (mixed),Hazel Electronics,Released
+PRT-1043,Control Board Assembly,assembly,,,In-house,Released
+PRT-1044,Power PCB PC-001,component,pcb,FR4,Hazel Electronics,In Work
+PRT-1045,Power Cable CB-001,component,cable,PVC,Hazel Electronics,Released
+PRT-1046,Signal Cable CB-002,component,cable,PVC,Juniper Industrial,Released
+PRT-1047,Control PCB PC-002,component,pcb,FR4,Hazel Electronics,Released
+PRT-1048,Sensor Cable CB-003,component,cable,PUR,Hazel Electronics,Released
+PRT-1049,Centrifugal Pump CP-200,product,,,In-house,Released
+PRT-1050,Pump Housing Assembly CP-200,assembly,,,In-house,Released
+PRT-1051,Pump Housing Sealing Subassembly CP-200,assembly,,,In-house,Released
+PRT-1052,O-Ring 25x2 SL-008,component,seal,FKM,Elm Sealing,Released
+PRT-1053,Housing Gasket GK-008,component,gasket,PTFE,Elm Sealing,Obsolete
+PRT-1054,Cover Plate CV-001,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1055,Pump Housing Fastening Subassembly CP-200,assembly,,,In-house,Released
+PRT-1056,Hex Bolt M8x25 FS-008,component,fastener,Steel 8.8 zinc plated,Juniper Industrial,Released
+PRT-1057,Compression Spring SP-008,component,spring,Stainless 1.4310,Fir Fasteners,In Work
+PRT-1058,Tension Spring SP-009,component,spring,Spring steel EN 10270,Fir Fasteners,Released
+PRT-1059,Pump Housing Fluid Subassembly CP-200,assembly,,,In-house,In Work
+PRT-1060,Open Impeller IM-001,component,impeller,Stainless steel 1.4408,Birch Foundry,Obsolete
+PRT-1061,Solenoid Valve VL-001,component,valve,Stainless steel 1.4401,Ivy Valves,In Work
+PRT-1062,Closed Impeller IM-002,component,impeller,Cast iron GJL-250,Juniper Industrial,In Work
+PRT-1063,Pump Housing Fluid Module CP-200,assembly,,,In-house,Released
+PRT-1064,Solenoid Valve VL-002,component,valve,Brass,Ivy Valves,Released
+PRT-1065,Lip Seal 35x52x7 SL-009,component,seal,NBR,Juniper Industrial,Released
+PRT-1066,Impeller 200mm IM-003,component,impeller,Stainless steel 1.4408,Birch Foundry,In Work
+PRT-1067,O-Ring 25x2 SL-010,component,seal,NBR,Elm Sealing,Released
+PRT-1068,Impeller Assembly CP-200,assembly,,,In-house,Released
+PRT-1069,Impeller Cover Subassembly CP-200,assembly,,,In-house,Released
+PRT-1070,Hex Bolt M10x40 FS-009,component,fastener,Steel 8.8 zinc plated,Juniper Industrial,In Work
+PRT-1071,Access Panel CV-002,component,cover,Aluminium 5754,Alder Sheet Metal,Released
+PRT-1072,Pump Casing HS-001,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1073,Pump Casing HS-002,component,housing,Aluminium AlSi10Mg,Birch Foundry,Released
+PRT-1074,Cover Plate CV-003,component,cover,Aluminium 5754,Alder Sheet Metal,Released
+PRT-1075,Impeller Sealing Subassembly CP-200,assembly,,,In-house,Released
+PRT-1076,Belt Guard CV-004,component,cover,PC/ABS,Alder Sheet Metal,Released
+PRT-1077,Lip Seal 35x52x7 SL-011,component,seal,FKM,Elm Sealing,Released
+PRT-1078,Cover Gasket GK-009,component,gasket,PTFE,Elm Sealing,Released
+PRT-1079,Protective Guard CV-005,component,cover,DC01 steel,Alder Sheet Metal,In Work
+PRT-1080,Access Panel CV-006,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1081,Impeller Bearing Subassembly CP-200,assembly,,,In-house,Released
+PRT-1082,Idler Shaft SH-001,component,shaft,42CrMo4,Cedar Machining,Released
+PRT-1083,O-Ring 25x2 SL-012,component,seal,FKM,Elm Sealing,Released
+PRT-1084,Idler Shaft SH-002,component,shaft,Stainless steel 1.4057,Cedar Machining,Released
+PRT-1085,Output Shaft SH-003,component,shaft,42CrMo4,Cedar Machining,Released
+PRT-1086,Impeller Bearing Module CP-200,assembly,,,In-house,In Work
+PRT-1087,O-Ring 40x3 SL-013,component,seal,EPDM,Elm Sealing,Released
+PRT-1088,Output Shaft SH-004,component,shaft,Stainless steel 1.4057,Cedar Machining,Released
+PRT-1089,Drive Assembly CP-200,assembly,,,In-house,Released
+PRT-1090,Drive Bearing Subassembly CP-200,assembly,,,In-house,Released
+PRT-1091,Pump Shaft SH-005,component,shaft,Stainless steel 1.4057,Juniper Industrial,Released
+PRT-1092,Output Shaft SH-006,component,shaft,Stainless steel 1.4057,Juniper Industrial,Released
+PRT-1093,Mechanical Seal 30mm SL-014,component,seal,NBR,Elm Sealing,Released
+PRT-1094,Drive Fastening Subassembly CP-200,assembly,,,In-house,Released
+PRT-1095,Angle Bracket BR-001,component,bracket,Aluminium 6061,Alder Sheet Metal,Released
+PRT-1096,Drive Mounting Subassembly CP-200,assembly,,,In-house,Released
+PRT-1097,Hex Nut M8 FS-010,component,fastener,Stainless A2-70,Fir Fasteners,Released
+PRT-1098,Motor Bracket BR-002,component,bracket,S355 steel,Alder Sheet Metal,Released
+PRT-1099,Hex Nut M8 FS-011,component,fastener,Steel 10.9,Fir Fasteners,In Work
+PRT-1100,Drive Mounting Module CP-200,assembly,,,In-house,Released
+PRT-1101,Mounting Bracket BR-003,component,bracket,S355 steel,Alder Sheet Metal,Released
+PRT-1102,Hex Nut M8 FS-012,component,fastener,Steel 10.9,Fir Fasteners,Released
+PRT-1103,Control Unit Assembly CP-200,assembly,,,In-house,Released
+PRT-1104,Control Unit Wiring Subassembly CP-200,assembly,,,In-house,Released
+PRT-1105,Sensor Cable CB-004,component,cable,PUR,Hazel Electronics,Released
+PRT-1106,Sensor Cable CB-005,component,cable,PVC,Juniper Industrial,Released
+PRT-1107,Sensor Cable CB-006,component,cable,PUR,Hazel Electronics,In Work
+PRT-1108,Power Cable CB-007,component,cable,PUR,Hazel Electronics,Released
+PRT-1109,Control Unit Wiring Module CP-200,assembly,,,In-house,Released
+PRT-1110,Signal Cable CB-008,component,cable,PUR,Juniper Industrial,Released
+PRT-1111,Speed Sensor SN-008,component,sensor,Purchased part (mixed),Hazel Electronics,Released
+PRT-1112,Power PCB PC-003,component,pcb,FR4,Juniper Industrial,Released
+PRT-1113,Vibration Sensor SN-009,component,sensor,Purchased part (mixed),Hazel Electronics,In Work
+PRT-1114,Control Unit Cover Subassembly CP-200,assembly,,,In-house,Released
+PRT-1115,Hex Bolt M8x25 FS-013,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1116,Sensor Housing HS-003,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1117,Bearing Housing HS-004,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1118,Gearbox Housing HS-005,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1119,Sensor Housing HS-006,component,housing,Aluminium AlSi10Mg,Birch Foundry,Released
+PRT-1120,Bearing Housing HS-007,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1121,Base Frame Assembly CP-200,assembly,,,In-house,Released
+PRT-1122,Base Frame Sealing Subassembly CP-200,assembly,,,In-house,Released
+PRT-1123,O-Ring 25x2 SL-015,component,seal,NBR,Elm Sealing,Released
+PRT-1124,Belt Guard CV-007,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1125,Housing Gasket GK-010,component,gasket,Aramid fibre,Elm Sealing,Released
+PRT-1126,Cover Plate CV-008,component,cover,PC/ABS,Alder Sheet Metal,In Work
+PRT-1127,Base Frame Cover Subassembly CP-200,assembly,,,In-house,Released
+PRT-1128,Hex Bolt M10x40 FS-014,component,fastener,Steel 10.9,Fir Fasteners,Released
+PRT-1129,Sensor Housing HS-008,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1130,Protective Guard CV-009,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1131,Sensor Housing HS-009,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1132,Base Frame Bearing Subassembly CP-200,assembly,,,In-house,Released
+PRT-1133,Ball Bearing 6305 BG-008,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1134,Lip Seal 35x52x7 SL-016,component,seal,FKM,Elm Sealing,Released
+PRT-1135,Output Shaft SH-007,component,shaft,Stainless steel 1.4057,Cedar Machining,Released
+PRT-1136,Base Frame Sensor Subassembly CP-200,assembly,,,In-house,Released
+PRT-1137,Mounting Bracket BR-004,component,bracket,S235 steel,Alder Sheet Metal,Released
+PRT-1138,Sensor Cable CB-009,component,cable,PUR,Juniper Industrial,Released
+PRT-1139,Cable Harness CB-010,component,cable,PUR,Juniper Industrial,Released
+PRT-1140,Signal Cable CB-011,component,cable,PVC,Juniper Industrial,Released
+PRT-1141,Base Frame Sensor Module CP-200,assembly,,,In-house,Released
+PRT-1142,Mounting Bracket BR-005,component,bracket,Aluminium 6061,Alder Sheet Metal,Released
+PRT-1143,Vibration Sensor SN-010,component,sensor,Purchased part (mixed),Hazel Electronics,Released
+PRT-1144,Signal Cable CB-012,component,cable,PUR,Juniper Industrial,Released
+PRT-1145,Support Bracket BR-006,component,bracket,S235 steel,Alder Sheet Metal,Released
+PRT-1146,Temperature Sensor SN-011,component,sensor,Purchased part (mixed),Hazel Electronics,Released
+PRT-1147,Belt Conveyor BC-50,product,,,In-house,Released
+PRT-1148,Drive Station Assembly BC-50,assembly,,,In-house,Released
+PRT-1149,Drive Station Sensor Subassembly BC-50,assembly,,,In-house,In Work
+PRT-1150,Sensor Cable CB-013,component,cable,PVC,Hazel Electronics,In Work
+PRT-1151,Power Cable CB-014,component,cable,PUR,Juniper Industrial,Released
+PRT-1152,Angle Bracket BR-007,component,bracket,Aluminium 6061,Juniper Industrial,Obsolete
+PRT-1153,Drive Station Sensor Module BC-50,assembly,,,In-house,Released
+PRT-1154,Power Cable CB-015,component,cable,PVC,Juniper Industrial,Released
+PRT-1155,Cable Harness CB-016,component,cable,PUR,Hazel Electronics,Released
+PRT-1156,Sensor Cable CB-017,component,cable,PVC,Hazel Electronics,Released
+PRT-1157,Vibration Sensor SN-012,component,sensor,Purchased part (mixed),Hazel Electronics,Released
+PRT-1158,Sensor Cable CB-018,component,cable,PUR,Hazel Electronics,Released
+PRT-1159,Drive Station Wiring Subassembly BC-50,assembly,,,In-house,Released
+PRT-1160,Hex Nut M8 FS-015,component,fastener,Steel 8.8 zinc plated,Juniper Industrial,Released
+PRT-1161,Power PCB PC-004,component,pcb,FR4,Hazel Electronics,Obsolete
+PRT-1162,Power Cable CB-019,component,cable,PUR,Hazel Electronics,Released
+PRT-1163,Drive Station Wiring Module BC-50,assembly,,,In-house,Released
+PRT-1164,Control PCB PC-005,component,pcb,FR4,Juniper Industrial,In Work
+PRT-1165,Signal Cable CB-020,component,cable,PUR,Juniper Industrial,Released
+PRT-1166,Display PCB PC-006,component,pcb,FR4,Juniper Industrial,Obsolete
+PRT-1167,Drive Station Cover Subassembly BC-50,assembly,,,In-house,Released
+PRT-1168,Bearing Housing HS-010,component,housing,Stainless steel 1.4408,Juniper Industrial,Released
+PRT-1169,Hex Bolt M8x25 FS-016,component,fastener,Stainless A2-70,Juniper Industrial,Released
+PRT-1170,Access Panel CV-010,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1171,Drive Station Cover Module BC-50,assembly,,,In-house,Released
+PRT-1172,Gearbox Housing HS-011,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1173,Socket Screw M6x20 FS-017,component,fastener,Steel 10.9,Juniper Industrial,In Work
+PRT-1174,Gearbox Housing HS-012,component,housing,Aluminium AlSi10Mg,Juniper Industrial,Obsolete
+PRT-1175,Drive Station Fluid Subassembly BC-50,assembly,,,In-house,Released
+PRT-1176,Gearbox Housing HS-013,component,housing,Aluminium AlSi10Mg,Birch Foundry,Released
+PRT-1177,Gearbox Housing HS-014,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1178,Closed Impeller IM-004,component,impeller,Cast iron GJL-250,Juniper Industrial,Released
+PRT-1179,Belt Tensioner Assembly BC-50,assembly,,,In-house,Released
+PRT-1180,Belt Tensioner Sealing Subassembly BC-50,assembly,,,In-house,Released
+PRT-1181,Protective Guard CV-011,component,cover,PC/ABS,Juniper Industrial,Released
+PRT-1182,Belt Guard CV-012,component,cover,Aluminium 5754,Juniper Industrial,Released
+PRT-1183,Belt Tensioner Sealing Module BC-50,assembly,,,In-house,Released
+PRT-1184,Access Panel CV-013,component,cover,Aluminium 5754,Alder Sheet Metal,Released
+PRT-1185,O-Ring 25x2 SL-017,component,seal,EPDM,Juniper Industrial,Released
+PRT-1186,Protective Guard CV-014,component,cover,DC01 steel,Juniper Industrial,Released
+PRT-1187,Cover Plate CV-015,component,cover,DC01 steel,Alder Sheet Metal,Obsolete
+PRT-1188,Belt Tensioner Bearing Subassembly BC-50,assembly,,,In-house,Released
+PRT-1189,Ball Bearing 6204 BG-009,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1190,Idler Shaft SH-008,component,shaft,42CrMo4,Cedar Machining,Released
+PRT-1191,Drive Shaft SH-009,component,shaft,C45,Cedar Machining,Released
+PRT-1192,Belt Tensioner Mounting Subassembly BC-50,assembly,,,In-house,Released
+PRT-1193,Mounting Bracket BR-008,component,bracket,S235 steel,Alder Sheet Metal,Released
+PRT-1194,Torsion Spring SP-010,component,spring,Stainless 1.4310,Fir Fasteners,Released
+PRT-1195,Mounting Bracket BR-009,component,bracket,Aluminium 6061,Juniper Industrial,In Work
+PRT-1196,Hex Nut M8 FS-018,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1197,Belt Tensioner Fluid Subassembly BC-50,assembly,,,In-house,Released
+PRT-1198,Bearing Housing HS-015,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1199,O-Ring 40x3 SL-018,component,seal,EPDM,Elm Sealing,Released
+PRT-1200,Gearbox Housing HS-016,component,housing,Aluminium AlSi10Mg,Juniper Industrial,In Work
+PRT-1201,Lip Seal 35x52x7 SL-019,component,seal,EPDM,Elm Sealing,Released
+PRT-1202,Belt Tensioner Fluid Module BC-50,assembly,,,In-house,Released
+PRT-1203,Bearing Housing HS-017,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1204,Impeller 160mm IM-005,component,impeller,Bronze,Birch Foundry,In Work
+PRT-1205,Impeller 160mm IM-006,component,impeller,Stainless steel 1.4408,Juniper Industrial,Released
+PRT-1206,Check Valve VL-003,component,valve,Brass,Ivy Valves,Released
+PRT-1207,Idler Set Assembly BC-50,assembly,,,In-house,Released
+PRT-1208,Idler Set Mounting Subassembly BC-50,assembly,,,In-house,Released
+PRT-1209,Hex Nut M8 FS-019,component,fastener,Stainless A2-70,Fir Fasteners,Released
+PRT-1210,Angle Bracket BR-010,component,bracket,Aluminium 6061,Alder Sheet Metal,Released
+PRT-1211,Support Bracket BR-011,component,bracket,Aluminium 6061,Alder Sheet Metal,Released
+PRT-1212,Idler Set Mounting Module BC-50,assembly,,,In-house,Released
+PRT-1213,Hex Bolt M10x40 FS-020,component,fastener,Stainless A2-70,Fir Fasteners,Released
+PRT-1214,Torsion Spring SP-011,component,spring,Spring steel EN 10270,Fir Fasteners,Released
+PRT-1215,Angle Bracket BR-012,component,bracket,Aluminium 6061,Alder Sheet Metal,Released
+PRT-1216,Idler Set Bearing Subassembly BC-50,assembly,,,In-house,Released
+PRT-1217,Ball Bearing 6305 BG-010,component,bearing,100Cr6,Juniper Industrial,Released
+PRT-1218,Output Shaft SH-010,component,shaft,C45,Cedar Machining,In Work
+PRT-1219,O-Ring 25x2 SL-020,component,seal,FKM,Juniper Industrial,Released
+PRT-1220,Idler Set Bearing Module BC-50,assembly,,,In-house,Released
+PRT-1221,Ball Bearing 6204 BG-011,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1222,Lip Seal 35x52x7 SL-021,component,seal,EPDM,Juniper Industrial,Released
+PRT-1223,Drive Shaft SH-011,component,shaft,42CrMo4,Cedar Machining,Released
+PRT-1224,Idler Set Sealing Subassembly BC-50,assembly,,,In-house,Released
+PRT-1225,Belt Guard CV-016,component,cover,PC/ABS,Alder Sheet Metal,Obsolete
+PRT-1226,Flange Gasket DN80 GK-011,component,gasket,Graphite,Elm Sealing,Released
+PRT-1227,Cover Plate CV-017,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1228,Control Unit Assembly BC-50,assembly,,,In-house,Released
+PRT-1229,Control Unit Cover Subassembly BC-50,assembly,,,In-house,Released
+PRT-1230,Sensor Housing HS-018,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1231,Access Panel CV-018,component,cover,PC/ABS,Alder Sheet Metal,Released
+PRT-1232,Hex Bolt M10x40 FS-021,component,fastener,Stainless A2-70,Fir Fasteners,Released
+PRT-1233,Sensor Housing HS-019,component,housing,Stainless steel 1.4408,Birch Foundry,In Work
+PRT-1234,Control Unit Wiring Subassembly BC-50,assembly,,,In-house,Released
+PRT-1235,Signal Cable CB-021,component,cable,PVC,Hazel Electronics,Released
+PRT-1236,Power Cable CB-022,component,cable,PVC,Juniper Industrial,Released
+PRT-1237,Power PCB PC-007,component,pcb,FR4,Hazel Electronics,Released
+PRT-1238,Support Frame Assembly BC-50,assembly,,,In-house,In Work
+PRT-1239,Support Frame Fastening Subassembly BC-50,assembly,,,In-house,Released
+PRT-1240,Angle Bracket BR-013,component,bracket,Aluminium 6061,Alder Sheet Metal,Released
+PRT-1241,Hex Bolt M10x40 FS-022,component,fastener,Steel 8.8 zinc plated,Juniper Industrial,Released
+PRT-1242,Mounting Bracket BR-014,component,bracket,Aluminium 6061,Alder Sheet Metal,In Work
+PRT-1243,Socket Screw M6x20 FS-023,component,fastener,Stainless A2-70,Fir Fasteners,Released
+PRT-1244,Support Frame Fastening Module BC-50,assembly,,,In-house,In Work
+PRT-1245,Mounting Bracket BR-015,component,bracket,S355 steel,Alder Sheet Metal,Released
+PRT-1246,Mounting Bracket BR-016,component,bracket,S235 steel,Alder Sheet Metal,Released
+PRT-1247,Tension Spring SP-012,component,spring,Stainless 1.4310,Fir Fasteners,In Work
+PRT-1248,Disc Spring SP-013,component,spring,Spring steel EN 10270,Fir Fasteners,In Work
+PRT-1249,Support Bracket BR-017,component,bracket,Aluminium 6061,Juniper Industrial,In Work
+PRT-1250,Support Frame Cover Subassembly BC-50,assembly,,,In-house,Released
+PRT-1251,Access Panel CV-019,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1252,Cover Plate CV-020,component,cover,Aluminium 5754,Juniper Industrial,Released
+PRT-1253,Hex Bolt M10x40 FS-024,component,fastener,Steel 10.9,Fir Fasteners,Released
+PRT-1254,Pump Casing HS-020,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1255,Hex Bolt M8x25 FS-025,component,fastener,Stainless A2-70,Juniper Industrial,Released
+PRT-1256,Support Frame Wiring Subassembly BC-50,assembly,,,In-house,Released
+PRT-1257,Signal Cable CB-023,component,cable,PUR,Juniper Industrial,Released
+PRT-1258,Power Cable CB-024,component,cable,PVC,Hazel Electronics,Released
+PRT-1259,Vibration Sensor SN-013,component,sensor,Purchased part (mixed),Juniper Industrial,Released
+PRT-1260,Signal Cable CB-025,component,cable,PVC,Hazel Electronics,Released
+PRT-1261,Support Frame Sealing Subassembly BC-50,assembly,,,In-house,Released
+PRT-1262,Belt Guard CV-021,component,cover,PC/ABS,Juniper Industrial,Released
+PRT-1263,Protective Guard CV-022,component,cover,DC01 steel,Alder Sheet Metal,In Work
+PRT-1264,Housing Gasket GK-012,component,gasket,Aramid fibre,Elm Sealing,Released
+PRT-1265,Cover Gasket GK-013,component,gasket,PTFE,Juniper Industrial,Released
+PRT-1266,Air Compressor AC-75,product,,,In-house,Released
+PRT-1267,Compressor Block Assembly AC-75,assembly,,,In-house,Released
+PRT-1268,Compressor Block Drive Subassembly AC-75,assembly,,,In-house,Released
+PRT-1269,Disc Coupling CP-001,component,coupling,Cast iron + PU insert,Cedar Machining,Released
+PRT-1270,Flexible Coupling CP-002,component,coupling,Aluminium + NBR insert,Cedar Machining,Released
+PRT-1271,Disc Coupling CP-003,component,coupling,Cast iron + PU insert,Juniper Industrial,Released
+PRT-1272,Disc Coupling CP-004,component,coupling,Cast iron + PU insert,Juniper Industrial,Obsolete
+PRT-1273,Output Shaft SH-012,component,shaft,42CrMo4,Cedar Machining,Released
+PRT-1274,Compressor Block Drive Module AC-75,assembly,,,In-house,In Work
+PRT-1275,Pump Shaft SH-013,component,shaft,C45,Cedar Machining,Released
+PRT-1276,Pump Shaft SH-014,component,shaft,C45,Cedar Machining,Released
+PRT-1277,Motor 1.5kW MT-001,component,motor,Purchased part (mixed),Ginkgo Motors,Released
+PRT-1278,Drive Shaft SH-015,component,shaft,C45,Cedar Machining,Released
+PRT-1279,Compressor Block Sealing Subassembly AC-75,assembly,,,In-house,In Work
+PRT-1280,Belt Guard CV-023,component,cover,DC01 steel,Alder Sheet Metal,In Work
+PRT-1281,Mechanical Seal 30mm SL-022,component,seal,EPDM,Juniper Industrial,Obsolete
+PRT-1282,Access Panel CV-024,component,cover,PC/ABS,Alder Sheet Metal,Released
+PRT-1283,O-Ring 25x2 SL-023,component,seal,EPDM,Elm Sealing,Released
+PRT-1284,Compressor Block Sealing Module AC-75,assembly,,,In-house,Released
+PRT-1285,Protective Guard CV-025,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1286,Belt Guard CV-026,component,cover,Aluminium 5754,Alder Sheet Metal,Released
+PRT-1287,O-Ring 40x3 SL-024,component,seal,EPDM,Elm Sealing,Released
+PRT-1288,Protective Guard CV-027,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1289,Lip Seal 35x52x7 SL-025,component,seal,FKM,Elm Sealing,In Work
+PRT-1290,Compressor Block Mounting Subassembly AC-75,assembly,,,In-house,Released
+PRT-1291,Socket Screw M6x20 FS-026,component,fastener,Stainless A2-70,Fir Fasteners,Released
+PRT-1292,Hex Bolt M8x25 FS-027,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1293,Support Bracket BR-018,component,bracket,Aluminium 6061,Alder Sheet Metal,In Work
+PRT-1294,Mounting Bracket BR-019,component,bracket,Aluminium 6061,Juniper Industrial,Released
+PRT-1295,Compressor Block Bearing Subassembly AC-75,assembly,,,In-house,Released
+PRT-1296,Mechanical Seal 30mm SL-026,component,seal,EPDM,Elm Sealing,Released
+PRT-1297,Ball Bearing 6305 BG-012,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1298,Lip Seal 35x52x7 SL-027,component,seal,NBR,Juniper Industrial,Released
+PRT-1299,Pump Shaft SH-016,component,shaft,C45,Cedar Machining,Released
+PRT-1300,Compressor Block Bearing Module AC-75,assembly,,,In-house,Released
+PRT-1301,Idler Shaft SH-017,component,shaft,42CrMo4,Cedar Machining,Released
+PRT-1302,Idler Shaft SH-018,component,shaft,42CrMo4,Cedar Machining,In Work
+PRT-1303,Motor Assembly AC-75,assembly,,,In-house,Released
+PRT-1304,Motor Sealing Subassembly AC-75,assembly,,,In-house,Released
+PRT-1305,Cover Gasket GK-014,component,gasket,Aramid fibre,Elm Sealing,Released
+PRT-1306,Flange Gasket DN50 GK-015,component,gasket,Graphite,Elm Sealing,Released
+PRT-1307,Cover Plate CV-028,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1308,Access Panel CV-029,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1309,Cover Plate CV-030,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1310,Belt Guard CV-031,component,cover,PC/ABS,Alder Sheet Metal,Released
+PRT-1311,Motor Sealing Module AC-75,assembly,,,In-house,In Work
+PRT-1312,Housing Gasket GK-016,component,gasket,Graphite,Elm Sealing,Released
+PRT-1313,Access Panel CV-032,component,cover,PC/ABS,Alder Sheet Metal,In Work
+PRT-1314,Belt Guard CV-033,component,cover,PC/ABS,Alder Sheet Metal,Released
+PRT-1315,Cover Plate CV-034,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1316,O-Ring 25x2 SL-028,component,seal,EPDM,Elm Sealing,Released
+PRT-1317,Motor Fluid Subassembly AC-75,assembly,,,In-house,Released
+PRT-1318,Drain Valve VL-004,component,valve,Stainless steel 1.4401,Ivy Valves,Released
+PRT-1319,Impeller 160mm IM-007,component,impeller,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1320,Gearbox Housing HS-021,component,housing,Aluminium AlSi10Mg,Juniper Industrial,In Work
+PRT-1321,Lip Seal 35x52x7 SL-029,component,seal,NBR,Elm Sealing,Obsolete
+PRT-1322,Motor Sensor Subassembly AC-75,assembly,,,In-house,Released
+PRT-1323,Signal Cable CB-026,component,cable,PUR,Hazel Electronics,Released
+PRT-1324,Power Cable CB-027,component,cable,PVC,Juniper Industrial,Released
+PRT-1325,Mounting Bracket BR-020,component,bracket,S355 steel,Alder Sheet Metal,Released
+PRT-1326,Angle Bracket BR-021,component,bracket,Aluminium 6061,Alder Sheet Metal,Released
+PRT-1327,Motor Sensor Module AC-75,assembly,,,In-house,Released
+PRT-1328,Temperature Sensor SN-014,component,sensor,Purchased part (mixed),Hazel Electronics,Released
+PRT-1329,Support Bracket BR-022,component,bracket,Aluminium 6061,Alder Sheet Metal,Obsolete
+PRT-1330,Signal Cable CB-028,component,cable,PVC,Hazel Electronics,Released
+PRT-1331,Power Cable CB-029,component,cable,PVC,Hazel Electronics,Released
+PRT-1332,Mounting Bracket BR-023,component,bracket,S235 steel,Juniper Industrial,Released
+PRT-1333,Vibration Sensor SN-015,component,sensor,Purchased part (mixed),Hazel Electronics,In Work
+PRT-1334,Cooling Assembly AC-75,assembly,,,In-house,Released
+PRT-1335,Cooling Wiring Subassembly AC-75,assembly,,,In-house,Released
+PRT-1336,Hex Bolt M10x40 FS-028,component,fastener,Steel 10.9,Juniper Industrial,Released
+PRT-1337,Power Cable CB-030,component,cable,PUR,Hazel Electronics,Released
+PRT-1338,Power Cable CB-031,component,cable,PVC,Hazel Electronics,Released
+PRT-1339,Hex Bolt M8x25 FS-029,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1340,Display PCB PC-008,component,pcb,FR4,Hazel Electronics,Obsolete
+PRT-1341,Cooling Sealing Subassembly AC-75,assembly,,,In-house,Released
+PRT-1342,Access Panel CV-035,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1343,Cover Plate CV-036,component,cover,Aluminium 5754,Alder Sheet Metal,Released
+PRT-1344,Mechanical Seal 30mm SL-030,component,seal,EPDM,Elm Sealing,Obsolete
+PRT-1345,Housing Gasket GK-017,component,gasket,PTFE,Elm Sealing,Released
+PRT-1346,Cooling Bearing Subassembly AC-75,assembly,,,In-house,Released
+PRT-1347,Ball Bearing 6204 BG-013,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1348,Angular Contact Bearing 7205 BG-014,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1349,Cooling Bearing Module AC-75,assembly,,,In-house,Released
+PRT-1350,Roller Bearing NU206 BG-015,component,bearing,100Cr6,Dogwood Bearings,Released
+PRT-1351,Idler Shaft SH-019,component,shaft,Stainless steel 1.4057,Cedar Machining,Obsolete
+PRT-1352,Drive Shaft SH-020,component,shaft,42CrMo4,Cedar Machining,Released
+PRT-1353,Output Shaft SH-021,component,shaft,C45,Cedar Machining,Released
+PRT-1354,O-Ring 40x3 SL-031,component,seal,EPDM,Elm Sealing,Released
+PRT-1355,Control Unit Assembly AC-75,assembly,,,In-house,Released
+PRT-1356,Control Unit Wiring Subassembly AC-75,assembly,,,In-house,Released
+PRT-1357,Hex Nut M8 FS-030,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1358,Signal Cable CB-032,component,cable,PVC,Hazel Electronics,Released
+PRT-1359,Cable Harness CB-033,component,cable,PVC,Hazel Electronics,Released
+PRT-1360,Control Unit Cover Subassembly AC-75,assembly,,,In-house,Released
+PRT-1361,Hex Bolt M10x40 FS-031,component,fastener,Stainless A2-70,Juniper Industrial,Released
+PRT-1362,Socket Screw M6x20 FS-032,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Obsolete
+PRT-1363,Belt Guard CV-037,component,cover,DC01 steel,Alder Sheet Metal,Released
+PRT-1364,Hex Nut M8 FS-033,component,fastener,Steel 10.9,Fir Fasteners,In Work
+PRT-1365,Control Unit Cover Module AC-75,assembly,,,In-house,Released
+PRT-1366,Sensor Housing HS-022,component,housing,Aluminium AlSi10Mg,Birch Foundry,Released
+PRT-1367,Protective Guard CV-038,component,cover,PC/ABS,Alder Sheet Metal,Released
+PRT-1368,Belt Guard CV-039,component,cover,PC/ABS,Juniper Industrial,Released
+PRT-1369,Access Panel CV-040,component,cover,PC/ABS,Alder Sheet Metal,Released
+PRT-1370,Bearing Housing HS-023,component,housing,Cast iron GJL-250,Birch Foundry,Released
+PRT-1371,Hex Bolt M8x25 FS-034,component,fastener,Steel 8.8 zinc plated,Juniper Industrial,Released
+PRT-1372,Tank Frame Assembly AC-75,assembly,,,In-house,Released
+PRT-1373,Tank Frame Fastening Subassembly AC-75,assembly,,,In-house,In Work
+PRT-1374,Hex Nut M8 FS-035,component,fastener,Stainless A2-70,Juniper Industrial,Released
+PRT-1375,Support Bracket BR-024,component,bracket,S355 steel,Alder Sheet Metal,Released
+PRT-1376,Angle Bracket BR-025,component,bracket,S355 steel,Alder Sheet Metal,Released
+PRT-1377,Support Bracket BR-026,component,bracket,S355 steel,Alder Sheet Metal,Released
+PRT-1378,Tank Frame Cover Subassembly AC-75,assembly,,,In-house,Released
+PRT-1379,Hex Nut M8 FS-036,component,fastener,Steel 8.8 zinc plated,Fir Fasteners,Released
+PRT-1380,Hex Nut M8 FS-037,component,fastener,Stainless A2-70,Fir Fasteners,Released
+PRT-1381,Sensor Housing HS-024,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1382,Belt Guard CV-041,component,cover,PC/ABS,Alder Sheet Metal,Obsolete
+PRT-1383,Tank Frame Cover Module AC-75,assembly,,,In-house,Released
+PRT-1384,Gearbox Housing HS-025,component,housing,Stainless steel 1.4408,Birch Foundry,Released
+PRT-1385,Tank Frame Fluid Subassembly AC-75,assembly,,,In-house,Released
+PRT-1386,Check Valve VL-005,component,valve,Brass,Juniper Industrial,Released
+PRT-1387,Mechanical Seal 30mm SL-032,component,seal,EPDM,Elm Sealing,Released
+PRT-1388,Impeller 200mm IM-008,component,impeller,Bronze,Birch Foundry,Released
+PRT-1389,Impeller 160mm IM-009,component,impeller,Bronze,Birch Foundry,Released
