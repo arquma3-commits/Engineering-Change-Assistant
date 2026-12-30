@@ -241,3 +241,72 @@ WARNING: BOM loop: PRT-1103 -> PRT-1104 -> PRT-1109 -> PRT-1103 (each part lists
 ### Open items
 - [ ] Stage 4: requests without `part_id` (18) should show "no part given, impact unknown", not a guess
 - [ ] Optional: quantity roll-up per product (skip ignored loop links)
+
+---
+
+## Stage 4: Summary and screen (in progress, 2026-12-30)
+
+### Plan (approved)
+An LLM summary of similar changes and risks, where every statement cites its sources and the citations are checked in code. A Streamlit page with a request box, matches, affected parts and the summary. Build everything that doesn't need an API key first, then connect the real LLM once the key is in `.env`.
+
+### Decisions made before building
+- **Use an LLM API rather than a local model:** about 2–5 cents per summary, so the whole project stays under $5 with a spending limit. The citation quality is much better than small local models, and it matches `CLAUDE.md`. The LLM call sits in one function, so a local model could replace it later.
+- **Model:** Claude Opus 5.5 (`claude-opus-5-5`), $4 per million input tokens and $20 per million output tokens. Effort is set to `medium`.
+- **Safety fallback:** the `fallbacks: "default"` setting is turned on, so if a safety check wrongly declines a request, the API retries on a suitable model instead of failing.
+
+### What was built
+| File | Contents |
+|---|---|
+| `src/eca/summary.py` | `build_prompt()`, `summarize()` (the LLM call with structured output), `check_items()` (citation check), `is_low_detail()`, and cost per summary |
+| `app.py` | Streamlit page: request form, search method toggle, top-5 matches with score, status, outcome and a "low detail" flag, where-used with loop warnings, and a summary button with cited IDs and cost |
+| `tests/test_summary.py` | 11 tests with a fake LLM client, plus 1 opt-in live test |
+| `tests/test_app.py` | 3 page smoke tests via Streamlit's `AppTest` (no browser, no API key) |
+
+New libraries: `anthropic`, `streamlit`, `python-dotenv`.
+
+### How to run
+```
+.venv\Scripts\python -m streamlit run app.py
+.venv\Scripts\python -m pytest -q
+```
+For the summary, create `.env` with `ANTHROPIC_API_KEY=...`. Without it, the page works and shows a hint in place of the summary. The live API test only runs when asked: `set RUN_LIVE_TESTS=1` before pytest.
+
+### Test results (measured)
+46 passed, 1 skipped (the live test), 0 failed. That's 11 data + 10 search + 11 BOM + 11 summary + 3 page.
+**Not yet tested:** the real LLM call. It's waiting for the API key.
+
+### "Low detail" rule (measured against the labels)
+A match is flagged "low detail" when its description has fewer than 6 meaningful words (after removing stopwords and part numbers). The labels in `cr_labels.csv` were used only to *measure* the rule, never as its input:
+
+| Rule | Vague requests caught (of 30) | False alarms (of 270) |
+|---|---|---|
+| fewer than 5 words | 17 | 0 |
+| **fewer than 6 words (chosen)** | **22** | **1** |
+| fewer than 7 words | 29 | 20 |
+
+The chosen rule misses 8 vague requests whose description sounds specific but isn't ("Please check Drive Shaft. Problem reported by customer."). Catching those would need more than word counting.
+
+### What to check
+1. Run the page and try a few requests with and without a part ID. Switch between embedding and keyword search.
+2. Once the key is in `.env`, generate a few summaries. Are the statements useful to an engineer? Do the citations point to the right requests?
+
+### Design choices to defend in interviews
+- **Grounding:** the LLM only sees the request, the 5 matches and the BOM impact. It's told to use nothing else.
+- **Structured output plus a check in code:** the API must return JSON in a fixed shape where every statement has `cited_ids`. The code then checks each citation against the IDs actually sent. Missing or unknown citations are shown as "unsupported", not as fact. "I don't trust the model to cite correctly; I make the format strict and verify it."
+- **`BOM` as a citation:** statements based on the where-used result cite `BOM`, so every statement has a traceable source, not just the ones based on past requests.
+- **Prompt injection:** request texts are wrapped in tags and the system prompt says they're data, not instructions. This reduces the risk but doesn't remove it; it's listed as a limitation.
+- **Impact is never guessed:** with no part ID, the page and the prompt both say "impact unknown".
+- **Cost control:** the summary runs only on a button press, and each summary shows its token count and cost. The spending limit is set in the provider console.
+- **Testing without the network:** a fake client stands in for the API in tests. They're free, fast and repeatable, and they check what is *sent* (model, schema, content) as well as how the response is handled.
+- **A simple, measured rule for low detail:** a word count with a cut-off chosen by measurement, and its misses written down.
+
+### Limitations
+- The real LLM call isn't tested yet (no key).
+- The tag-based prompt-injection defence can be bypassed by text that contains the closing tag.
+- The low-detail rule misses about a quarter of vague requests.
+- Embedding search always returns 5 matches, even weak ones. The "no similar change" threshold is still open (Stage 5).
+
+### Open items
+- [ ] Arqum: create a personal Anthropic account, set a spending limit, and put the key in `.env`
+- [ ] Run real summaries, check them by hand, and record the measured cost per summary
+- [ ] Mark Stage 4 complete in this log
