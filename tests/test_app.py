@@ -17,7 +17,9 @@ def app(monkeypatch):
 def submit(app, title, part_id=""):
     app.run()
     app.text_input[0].input(title)
-    app.text_input[1].input(part_id)
+    if part_id:
+        part_box = app.selectbox[0]
+        part_box.select(next(label for label in part_box.options if label.startswith(part_id)))
     app.button[0].click()
     app.run()
     assert not app.exception
@@ -38,6 +40,6 @@ def test_page_without_part_says_impact_unknown(app):
     assert any("impact is unknown" in i.value for i in app.info)
 
 
-def test_page_with_unknown_part(app):
-    submit(app, "Bracket cracks under vibration", "PRT-9999")
-    assert any("Unknown part PRT-9999" in i.value for i in app.info)
+def test_part_list_is_searchable_by_name(app):
+    app.run()
+    assert "PRT-1072 · Pump Casing HS-001" in app.selectbox[0].options

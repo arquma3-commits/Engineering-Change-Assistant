@@ -258,7 +258,7 @@ An LLM summary of similar changes and risks, where every statement cites its sou
 | File | Contents |
 |---|---|
 | `src/eca/summary.py` | `build_prompt()`, `summarize()` (the LLM call with structured output), `check_items()` (citation check), `is_low_detail()`, and cost per summary |
-| `app.py` | Streamlit page: request form, search method toggle, top-5 matches with score, status, outcome and a "low detail" flag, where-used with loop warnings, and a summary button with cited IDs and cost |
+| `app.py` | Streamlit page: request form with a searchable part picker (type a name or ID), search method toggle, top-5 matches with score, status, outcome and a "low detail" flag, where-used with loop warnings, and a summary button with cited IDs and cost |
 | `tests/test_summary.py` | 11 tests with a fake LLM client, plus 1 opt-in live test |
 | `tests/test_app.py` | 3 page smoke tests via Streamlit's `AppTest` (no browser, no API key) |
 
@@ -299,6 +299,9 @@ The chosen rule misses 8 vague requests whose description sounds specific but is
 - **Cost control:** the summary runs only on a button press, and each summary shows its token count and cost. The spending limit is set in the provider console.
 - **Testing without the network:** a fake client stands in for the API in tests. They're free, fast and repeatable, and they check what is *sent* (model, schema, content) as well as how the response is handled.
 - **A simple, measured rule for low detail:** a word count with a cut-off chosen by measurement, and its misses written down.
+
+### Change after first use
+The part field first accepted only part IDs, which isn't how users search. It's now a searchable dropdown: type part of a name ("pump casing") or an ID and pick from the list. This also rules out mistyped IDs and shows the part name right away, so a part that doesn't fit the description is easier to notice.
 
 ### Limitations
 - The real LLM call isn't tested yet (no key).

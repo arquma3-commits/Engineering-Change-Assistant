@@ -24,6 +24,7 @@ def load():
 
 crs, bom, keyword_search, embedding_search = load()
 by_id = crs.set_index("cr_id")
+part_labels = {f"{pid} · {name}": pid for pid, name in bom.parts["name"].sort_index().items()}
 
 st.title("Engineering Change Assistant")
 st.caption("Finds similar past change requests, traces the BOM impact and summarises risks. "
@@ -32,7 +33,8 @@ st.caption("Finds similar past change requests, traces the BOM impact and summar
 with st.form("request"):
     title = st.text_input("Title")
     description = st.text_area("Description")
-    part_id = st.text_input("Part ID (optional)", placeholder="e.g. PRT-1044")
+    part_label = st.selectbox("Changed part (optional)", list(part_labels), index=None,
+                              placeholder="Type a part name or ID, e.g. pump casing")
     method = st.radio("Search method", ["Embedding", "Keyword (BM25)"], horizontal=True)
     submitted = st.form_submit_button("Find similar changes")
 
@@ -41,7 +43,7 @@ if submitted:
         st.warning("Enter a title or a description.")
         st.stop()
     st.session_state.query = dict(title=title.strip(), description=description.strip(),
-                                  part_id=part_id.strip().upper(), method=method)
+                                  part_id=part_labels.get(part_label, ""), method=method)
     st.session_state.pop("summary", None)
 
 query = st.session_state.get("query")
@@ -54,14 +56,8 @@ results = engine.search(f"{query['title']}. {query['description']}".strip(" ."),
 matches = [dict(by_id.loc[cr_id], cr_id=cr_id, score=score) for cr_id, score in results]
 
 # --- Impact ---
-impact, impact_note = None, ""
-if not query["part_id"]:
-    impact_note = "No part given, so the impact is unknown."
-else:
-    try:
-        impact = bom.where_used(query["part_id"])
-    except KeyError:
-        impact_note = f"Unknown part {query['part_id']}, so the impact was not traced."
+impact = bom.where_used(query["part_id"]) if query["part_id"] else None
+impact_note = "No part given, so the impact is unknown."
 
 left, right = st.columns(2)
 
