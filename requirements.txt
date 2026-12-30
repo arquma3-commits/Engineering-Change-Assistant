@@ -3,5 +3,8 @@ pytest
 rank-bm25
 faiss-cpu
 sentence-transformers
+anthropic
+streamlit
+python-dotenv
 # This project's own package (src/eca), installed in editable mode
 -e .
