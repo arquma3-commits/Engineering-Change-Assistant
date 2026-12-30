@@ -170,3 +170,74 @@ These are only 3 examples, not a measurement. Stage 5 measures the top-5 hit rat
 - [ ] Decide how to handle vague requests in results (Stage 4)
 - [ ] Consider a minimum similarity score below which the screen says "no similar change found" (Stage 4 or 5)
 - [ ] Later option: combine both methods ("hybrid search") if Stage 5 shows each wins on different queries
+
+---
+
+## Stage 3: Impact tracing (2026-12-30)
+
+### Plan (approved)
+Given a part, list every assembly and product that uses it, directly or indirectly (a multi-level where-used). Handle shared parts and BOM loops. The impact comes from code, not from the LLM.
+
+### What was built
+| File | Contents |
+|---|---|
+| `src/eca/bom.py` | `Bom.load()` and `where_used(part_id)`, which returns an `Impact` with the affected parts (ID, name, type, lifecycle state, level, shortest path) and warnings. `find_cycles()` finds BOM loops |
+| `scripts/impact.py` | Prints affected assemblies by level, affected products with paths, and warnings |
+| `tests/test_bom.py` | 11 tests: 9 on small hand-made BOMs, 2 on real data |
+
+### How to run
+```
+.venv\Scripts\python scripts\impact.py PRT-1044
+.venv\Scripts\python -m pytest -q
+```
+
+### Test results (measured)
+32 passed, 0 failed (11 data + 10 search + 11 BOM).
+
+### Bug found and fixed during this stage
+The first version stopped endless loops with a visited set only. On real data, a change to `PRT-1044 Power PCB` then listed 6 affected assemblies instead of 4. The walk had followed the faulty loop link `PRT-1109 → PRT-1103` once, which made `PRT-1109` and `PRT-1104` look like parents of the control unit.
+- **Fix:** while searching for loops (starting from the top-level parts), find the link that points back *up* the BOM and skip it during the walk. The warning names that link.
+- **Regression test:** `test_cycle_link_is_not_followed`. The real-data test also now checks the exact count (7 affected parts for a Control Board component).
+- **Lesson worth telling in interviews:** "the code doesn't hang" isn't the same as "the result is right". Checking the output against what I knew about the BOM caught it.
+
+### Example output (after the fix)
+```
+Changed part: PRT-1044  Power PCB PC-001
+
+Affected assemblies (4)
+  level 1  PRT-1043  Control Board Assembly
+  level 2  PRT-1103  Control Unit Assembly CP-200
+  level 2  PRT-1228  Control Unit Assembly BC-50
+  level 2  PRT-1355  Control Unit Assembly AC-75
+
+Affected products (3)
+  PRT-1049  Centrifugal Pump CP-200
+    path: PRT-1044 -> PRT-1043 -> PRT-1103 -> PRT-1049
+  PRT-1147  Belt Conveyor BC-50
+    path: PRT-1044 -> PRT-1043 -> PRT-1228 -> PRT-1147
+  PRT-1266  Air Compressor AC-75
+    path: PRT-1044 -> PRT-1043 -> PRT-1355 -> PRT-1266
+
+WARNING: BOM loop: PRT-1103 -> PRT-1104 -> PRT-1109 -> PRT-1103 (each part lists the next one as a child). The link PRT-1109 -> PRT-1103 points back up the BOM and was ignored.
+```
+
+### What to check
+1. Run `scripts/impact.py` on a few parts (IDs are in `data/parts.csv`). Does the output read like a where-used report you'd trust in Teamcenter?
+2. The warning wording: is it clear enough for a PLM user?
+
+### Design choices to defend in interviews
+- **Impact comes from data, not the LLM:** which assemblies are affected is a fact in the BOM, so it's calculated by testable code. The LLM in Stage 4 only summarises it. Letting a language model guess would invite made-up answers.
+- **Breadth-first search (BFS):** it visits parents level by level, so the first time an assembly is reached is its shortest level and shortest path. Each part and link is handled at most once, so the work grows linearly with BOM size.
+- **Shared parts:** every parent branch is followed. A part reached by several routes is listed once, at its shortest level.
+- **Loops are errors, so they're reported, not hidden:** a visited set guarantees the walk ends. Skipping the link that points back up guarantees the *result* is right. The warning tells the user the data needs fixing.
+- **Which link in a loop is "wrong"?** Searching down from the products, the link that returns to a part already on the current path is the one pointing back up. That's the usual signature of a migration error. It's a convention, so the warning names the link and a person can check it.
+- **No graph library:** the walk is about 20 lines of plain Python, easy to read and test. `networkx` would make sense for larger graph analysis (the later "graph view").
+
+### Limitations
+- No quantity roll-up yet ("how many of this part go into one pump").
+- Only one path per product is shown (the shortest), even if the part reaches a product by several routes.
+- No effectivity, revisions or variants. Real Teamcenter BOMs have revision rules and options that change the where-used result.
+
+### Open items
+- [ ] Stage 4: requests without `part_id` (18) should show "no part given, impact unknown", not a guess
+- [ ] Optional: quantity roll-up per product (skip ignored loop links)
